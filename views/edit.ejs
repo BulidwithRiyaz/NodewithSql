@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit username</title>
+    <style>
+        body {
+          font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #667eea, #764ba2);
+          height: 100vh;
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+    
+        header {
+          width: 100%;
+          text-align: center;
+          padding: 2rem 1rem;
+          color: #fff;
+          background: rgba(0, 0, 0, 0.2);
+          box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    
+        header h1 {
+          margin: 0;
+          font-size: 2rem;
+        }
+    
+        header h3 {
+          margin: 0.5rem 0 0;
+          font-weight: normal;
+        }
+    
+        .form-container {
+          background: #fff;
+          padding: 2rem 2.5rem;
+          border-radius: 16px;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+          width: 400px;
+          margin-top: 3rem;
+          animation: fadeIn 0.8s ease;
+        }
+    
+        textarea,
+        input {
+          width: 100%;
+          padding: 0.9rem;
+          margin: 0.7rem 0;
+          border: 1px solid #ddd;
+          border-radius: 10px;
+          font-size: 1rem;
+          resize: none;
+          transition: 0.2s ease;
+        }
+    
+        textarea:focus,
+        input:focus {
+          outline: none;
+          border-color: #667eea;
+          box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+    
+        button {
+          background: linear-gradient(135deg, #667eea, #764ba2);
+          border: none;
+          color: #fff;
+          padding: 0.9rem 1.5rem;
+          border-radius: 10px;
+          font-size: 1rem;
+          cursor: pointer;
+          margin-top: 1rem;
+          transition: 0.3s ease;
+          width: 100%;
+        }
+    
+        button:hover {
+          background: linear-gradient(135deg, #5a67d8, #6b46c1);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+    
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      </style>
+</head>
+<body>
+    <h1>edit your username</h1>
+    <h3>your editing this user : <%= user.email%></h3>
+    <form method="POST" action="/user/<%= user.id %>?_method=patch">
+        <textarea name="username" rows="6"><%= user.username %></textarea> <br><br>
+        <input type="password" name="password" placeholder="enter your password"> <br><br>
+        <button>submit</button>
+      </form>
+</body>
+</html>
